@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.buildtmp/
+db.sqlite3
+report/figs/_html/
+report/*.zip
