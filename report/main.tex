@@ -1,0 +1,453 @@
+% ============================================================
+%  深圳大学实验报告（SZU Experiment Report Template）
+%  Project 3 — Build a personal blog (Django)
+%  Built from https://github.com/ChaoFan996/Experiment-Report-Template-SZU
+%  Compile with XeLaTeX on Overleaf.
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{Noto Serif CJK SC}
+  {\setCJKmainfont{Noto Serif CJK SC}}
+  {\setCJKmainfont{SimSun}}
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage{geometry}
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small, labelfont=bf, skip=3pt}
+\setlist{nosep, leftmargin=1.4em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% Code is highlighted in red, as required by the submission rules.
+\definecolor{codebg}{RGB}{252,250,250}
+\lstdefinestyle{report}{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize\color{red!80!black},
+  keywordstyle=\ttfamily\scriptsize\color{red!80!black}\bfseries,
+  commentstyle=\ttfamily\scriptsize\color{red!55!black}\itshape,
+  stringstyle=\ttfamily\scriptsize\color{red!70!black},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{red!35},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=6pt,
+  belowskip=4pt,
+}
+\lstset{style=report}
+
+\fancyhf{}
+\fancyhead[C]{}
+\fancyhead[R]{}
+
+% ============================================================
+\begin{document}
+
+% ============================================================
+% 封面页
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验 \ 报 \ 告}}\\[1.5cm]
+
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+\underline{\makebox[8cm][c]{Project 3 · Personal Blog}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+\underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+\underline{\makebox[8cm][c]{人工智能}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+\underline{\makebox[8cm][c]{舒婷}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+\underline{\makebox[3cm][c]{陈煜}}
+\hspace{0.5cm}
+\textbf{学号}
+\underline{\makebox[3cm][c]{2025681052}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+\underline{\makebox[8cm][c]{2026.12.27}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+\underline{\makebox[8cm][c]{2026.12.27}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\clearpage
+
+% ============================================================
+% 正文部分
+% ============================================================
+\section{Objectives}
+
+This project builds a personal blog with Django, following the two textbook
+exercises ``Blog'' and ``Protected Blog''.  The blog has to answer two
+questions: the homepage introduces the author and lists every article, and an
+article is a record that someone wrote and can change.  Four behaviours define
+the work:
+
+\begin{enumerate}
+  \item A visitor who is not signed in can read the homepage and every full post.
+  \item Only a signed-in user can add or edit a post; a guest who tries is sent
+        to the sign-in page.
+  \item The author publishes a new record and later edits that same record:
+        the list length stays the same, the title changes.
+  \item Another signed-in user cannot change somebody else's post: the edit
+        view compares the signed-in user with the post's owner before it
+        processes the form.
+\end{enumerate}
+
+Code, dependencies and a README with local run instructions:
+\url{https://github.com/chargery/project3-blog}.  This report describes the
+page flow and my own work, and shows evidence captured from the running site.
+
+\section{Overview}
+
+The project is a standard Django project called \texttt{Blog} with one app,
+\texttt{blogs} (Table~\ref{tab:setup}).  A post is one row of the
+\texttt{BlogPost} table.  \texttt{title}, \texttt{text} and \texttt{date\_added}
+are the three fields from the textbook exercise; the fourth field,
+\texttt{owner}, is a foreign key to the built-in user table and links the
+record to the person who wrote it.  Two posts with the same title are still two
+records, so editing is always addressed by the primary key, never by title.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Project setup.  The page flow and data form one path: URLs map to
+views, views read or write \texttt{BlogPost} rows, templates render the result.}
+\label{tab:setup}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Setting \\
+\midrule
+Project & \texttt{Blog}, Django 5.2, SQLite database \texttt{db.sqlite3} \\
+App & \texttt{blogs} \\
+Model & \texttt{BlogPost(title, text, date\_added, owner)} \\
+URLs & \texttt{/} homepage; \texttt{/post/<pk>/} detail; \texttt{/post/new/} add;
+        \texttt{/post/<pk>/edit/} edit \\
+Accounts & \texttt{admin} (superuser), \texttt{mina}, \texttt{kai} (ordinary authors) \\
+Tests & \texttt{blogs/tests.py}, four rules, run with \texttt{python manage.py test blogs} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The page flow is:
+\begin{enumerate}
+  \item \textbf{Home} (\texttt{blogs.views.home}): public.  It reads
+        \texttt{BlogPost.objects.all()}, which is ordered newest first by
+        \texttt{Meta.ordering}, and draws the author card plus every post with
+        its title, date and author.
+  \item \textbf{Detail} (\texttt{post\_detail}): public.  The body is shown in
+        full, so a guest can read every word of a post.
+  \item \textbf{New} (\texttt{new\_post}): requires login.  An empty
+        \texttt{NewPostForm}; on a valid save the view sets
+        \texttt{post.owner = request.user} and saves one new row.
+  \item \textbf{Edit} (\texttt{edit\_post}): requires login.  Before the form
+        is processed the view compares \texttt{post.owner} with
+        \texttt{request.user}; a different user gets HTTP 403 and the form is
+        never touched.
+\end{enumerate}
+
+The homepage shows the author block, a post count and one card per post, newest
+first (Figure~\ref{fig:home}).  Every post is preceded by its creation date and
+author, which is the ``list all posts by date'' requirement.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\linewidth]{figs/01_guest_home.png}
+\caption{The public homepage seen by a signed-out visitor: author card and two
+dated posts, newest first.}
+\label{fig:home}
+\end{figure}
+
+\section{Implementations}
+
+\begin{itemize}
+  \item \textbf{Model} (\texttt{blogs/models.py}): \texttt{BlogPost} with
+        \texttt{auto\_now\_add=True} on \texttt{date\_added} and an
+        \texttt{owner} foreign key.  \texttt{Meta.ordering} is
+        \texttt{["-date\_added"]}, so the homepage and the admin list agree on
+        newest-first order.  \texttt{get\_absolute\_url} gives each post a
+        stable detail URL.
+  \item \textbf{Forms} (\texttt{blogs/forms.py}): \texttt{BlogPostForm} is a
+        \texttt{ModelForm} over \texttt{title} and \texttt{text} only.
+        \texttt{NewPostForm} starts empty; \texttt{BlogPostEditForm} is opened
+        with the existing instance so the saved title and text appear.  Neither
+        form accepts \texttt{owner} or \texttt{date\_added} from the client.
+  \item \textbf{Views} (\texttt{blogs/views.py}): \texttt{@login\_required} on
+        \texttt{new\_post} and \texttt{edit\_post}.  In \texttt{edit\_post} the
+        ownership test comes before form processing, so a POST from another
+        user is refused as well as a GET.  The successful save redirects to the
+        detail page of the same record.
+  \item \textbf{Templates}: \texttt{base.html} carries the navigation and
+        sign-in state; \texttt{home.html}, \texttt{post\_detail.html},
+        \texttt{post\_form.html} share it, and \texttt{registration/login.html}
+        is used by Django's built-in \texttt{LoginView}.
+  \item \textbf{Demo data} (\texttt{blogs/management/commands/seed\_demo.py}):
+        creates \texttt{admin}, \texttt{mina} and \texttt{kai} and two short
+        posts owned by \texttt{mina}, so the site starts with something to
+        read.
+\end{itemize}
+
+The two checks that carry the assignment are shown in Listing~\ref{lst:core}.
+The add view fills the owner from the session, and the edit view compares the
+owner before it builds the form.
+
+\begin{lstlisting}[caption={Owner handling in the add and edit views (colour added
+here; the repository file is plain Python).}, label={lst:core}]
+@login_required
+def new_post(request):
+    if request.method == "POST":
+        form = NewPostForm(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.owner = request.user      # author comes from the session
+            post.save()
+            return redirect("blogs:post_detail", pk=post.pk)
+    else:
+        form = NewPostForm()
+    return render(request, "blogs/post_form.html", {"form": form})
+
+@login_required
+def edit_post(request, pk):
+    post = get_object_or_404(BlogPost, pk=pk)
+    if post.owner != request.user:          # checked BEFORE the form
+        return HttpResponseForbidden("You can edit only the posts you wrote.")
+    if request.method == "POST":
+        form = BlogPostEditForm(request.POST, instance=post)
+        if form.is_valid():
+            form.save()                     # same row, new values
+            return redirect("blogs:post_detail", pk=post.pk)
+    else:
+        form = BlogPostEditForm(instance=post)
+    return render(request, "blogs/post_form.html", {"form": form, "post": post})
+\end{lstlisting}
+
+\section{Results}
+
+The evidence below was captured by a Django test client against the real
+views: each login is a real POST to the sign-in view, so sessions and CSRF
+behave as in a browser.  The screenshots are rendered from the HTML those
+views returned.  The capture script is \texttt{tools/make\_evidence.py}.
+
+\textbf{Guest reads.}  A signed-out client gets HTTP 200 from \texttt{/} and
+from \texttt{/post/<pk>/}; the homepage shows both seed posts and the detail
+page shows the full text (Figure~\ref{fig:guest}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{figs/02_guest_post.png}
+\caption{A guest can open a post and read its full text; no sign-in is
+required for reading.}
+\label{fig:guest}
+\end{figure}
+
+\textbf{Guest cannot write.}  Opening \texttt{/post/new/} or an edit URL without
+signing in returns HTTP 302 to
+\texttt{/accounts/login/?next=/post/new/} (or \texttt{.../edit/}), and the
+sign-in page is what the browser ends up on (Figure~\ref{fig:redirect}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.56\linewidth]{figs/03_guest_new_redirect_login.png}
+\caption{A guest who tries to add a post is redirected to the sign-in page,
+with the intended URL kept in \texttt{next}.}
+\label{fig:redirect}
+\end{figure}
+
+\textbf{Author publishes, then edits.}  \texttt{mina} signs in, the new-post
+form is empty, and saving adds one record (post count 2 $\rightarrow$ 3) whose
+owner is \texttt{mina}.  Opening the edit form shows the saved title and text
+(Figure~\ref{fig:editform}); after changing only the title and saving, the post
+count is still 3 and the list shows the new title
+(Figure~\ref{fig:edited}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\linewidth]{figs/08_mina_edit_form_prefilled.png}
+\caption{The edit form opens with the existing title and text already filled
+in; the button is ``Save changes''.}
+\label{fig:editform}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\linewidth]{figs/10_mina_home_after_edit.png}
+\caption{After the author edits the title: the same post shows the new title,
+the other two posts are unchanged, and the total is still three.}
+\label{fig:edited}
+\end{figure}
+
+\textbf{Another account cannot edit.}  \texttt{kai} signs in: the homepage
+shows no Edit links for \texttt{mina}'s posts, and opening the edit URL returns
+HTTP 403 with ``You can edit only the posts you wrote.''
+(Figure~\ref{fig:forbidden}).  The database still holds the title \texttt{mina}
+saved.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\linewidth]{figs/12_kai_edit_forbidden.png}
+\caption{A different signed-in account is refused before the form is
+processed (HTTP 403).}
+\label{fig:forbidden}
+\end{figure}
+
+\smallskip
+\noindent Table~\ref{tab:evidence} summarises the checks with the exact HTTP
+status recorded by the evidence script.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Recorded results of the four assignment rules.}
+\label{tab:evidence}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Who & Action & Result \\
+\midrule
+Guest & \texttt{GET /} and a post & 200, posts readable \\
+Guest & \texttt{GET /post/new/} & 302 $\rightarrow$ login page \\
+Guest & \texttt{GET /post/<pk>/edit/} & 302 $\rightarrow$ login page \\
+mina & \texttt{POST /post/new/} & 302 $\rightarrow$ \texttt{/post/5/}, count 2 $\rightarrow$ 3 \\
+mina & \texttt{GET /post/5/edit/} & 200, old title and text pre-filled \\
+mina & \texttt{POST /post/5/edit/} & 302 $\rightarrow$ \texttt{/post/5/}, same row, new title, count 3 \\
+kai & \texttt{GET /post/5/edit/} & 403, no form shown \\
+kai & \texttt{POST /post/5/edit/} & 403, row unchanged \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\textbf{Why the checks are in the view, not the template.}  Hiding the Edit link
+from another user's homepage is a convenience, not a rule: the URL can be typed
+by hand.  The rule lives in \texttt{edit\_post}, which compares
+\texttt{post.owner} with \texttt{request.user} before it reads the submitted
+form.  A test that posts directly to the edit URL for another user's post gets
+403 and the database is unchanged (Listing~\ref{lst:core}, tested in
+\texttt{blogs/tests.py}).
+
+\textbf{New record versus update.}  Adding and editing look similar but do
+opposite things.  \texttt{NewPostForm} has no instance, so \texttt{save()} builds
+a new row (the count rises); \texttt{BlogPostEditForm(instance=post)} updates
+the row it was opened on (the count stays the same).  That is why the count
+after the edit in Table~\ref{tab:evidence} is still three.  A refresh followed by
+a reload of the home page also shows the saved title, which confirms the change
+was persisted and not only shown on the form.
+
+\textbf{Errors and limits.}  There is no ``delete'' or ``publish/draft'' state;
+\texttt{date\_added} is fixed at creation and is not an editable field, so the
+date always means ``when it was created''.  The owner check is a strict
+equality, which also protects the superuser's posts from being edited through
+this view unless the superuser is the owner; the admin site remains available
+for that account.  The site runs on the SQLite development server and was
+verified locally; no public deployment was part of this project.
+
+\textbf{Contribution and reproduction.}  I wrote the model, the two forms, the
+four views, the templates, the demo-data command, the four tests and the
+evidence scripts, and this report; \texttt{startproject} and \texttt{startapp}
+are the only generated boilerplate.  To reproduce: \texttt{python -m pip install
+-r requirements.txt}, \texttt{python manage.py migrate}, \texttt{python
+manage.py seed\_demo}, \texttt{python manage.py runserver} and open
+\url{http://127.0.0.1:8000}.  Accounts: \texttt{admin}/\texttt{admin12345},
+\texttt{mina}/\texttt{mina12345}, \texttt{kai}/\texttt{kai12345}.  The four rules
+are checked by \texttt{python manage.py test blogs}.
+
+\textbf{References.}  The report and page look follow
+\url{https://github.com/ChaoFan996/Experiment-Report-Template-SZU} (SZU
+experiment-report template for Overleaf).  The Django tutorial exercises
+``Blog'' and ``Protected Blog'' supplied the model fields and the owner idea;
+\texttt{blogs/templates/registration/login.html} replaces Django's default
+sign-in template.  No third-party assets are used.
+
+\clearpage
+
+% ============================================================
+% 批阅与成绩评定页
+% ============================================================
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick]
+    ($(current page.north west)+(2cm,-3cm)$)
+    rectangle
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+\noindent \textbf{备注：}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+\end{document}

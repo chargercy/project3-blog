@@ -1,0 +1,25 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Log in · Chen Yu's Blog{% endblock %}
+
+{% block content %}
+<div class="login-box">
+  <h1>Log in</h1>
+  <form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <div class="field">
+      {{ form.username.label_tag }}
+      {{ form.username }}
+      {{ form.username.errors }}
+    </div>
+    <div class="field">
+      {{ form.password.label_tag }}
+      {{ form.password }}
+      {{ form.password.errors }}
+    </div>
+    {{ form.non_field_errors }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn primary" type="submit">Log in</button>
+  </form>
+</div>
+{% endblock %}

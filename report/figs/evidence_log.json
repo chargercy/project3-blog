@@ -1,0 +1,58 @@
+{
+  "agree_home_status": 200,
+  "guest_home_title": "陈煜 (Chen Yu)",
+  "guest_home_posts": 2,
+  "guest_post_status": 200,
+  "guest_post_title": "What I learned in week 7",
+  "guest_new_status": 302,
+  "guest_new_location": "/accounts/login/?next=/post/new/",
+  "guest_new_final_url": "/accounts/login/?next=/post/new/",
+  "guest_edit_status": 302,
+  "guest_edit_location": "/accounts/login/?next=/post/2/edit/",
+  "guest_edit_final_url": "/accounts/login/?next=/post/2/edit/",
+  "mina_login_status": 302,
+  "mina_login_location": "/",
+  "mina_home_user": "mina",
+  "min_new_form_title_empty": false,
+  "mina_create_status": 302,
+  "mina_create_location": "/post/5/",
+  "mina_posts_after_create": 3,
+  "mina_created_detail_status": 200,
+  "mina_new_owner": "mina",
+  "min_edit_prefill_title": true,
+  "mina_edit_status": 302,
+  "mina_edit_location": "/post/5/",
+  "mina_after_edit_title": "My first post about Django (edited)",
+  "mina_posts_after_edit": 3,
+  "mina_home_titles": [
+    "My first post about Django (edited)",
+    "What I learned in week 7",
+    "Hello, this is my blog"
+  ],
+  "kai_home_edit_links": 0,
+  "kai_edit_get_status": 403,
+  "kai_edit_get_body": "You can edit only the posts you wrote.",
+  "kai_edit_post_status": 403,
+  "kai_edit_post_body": "You can edit only the posts you wrote.",
+  "kai_final_title": "My first post about Django (edited)",
+  "db_rows": [
+    {
+      "id": 1,
+      "title": "Hello, this is my blog",
+      "owner": "mina",
+      "date": "2026-12-27T04:59:13+00:00"
+    },
+    {
+      "id": 2,
+      "title": "What I learned in week 7",
+      "owner": "mina",
+      "date": "2026-12-27T04:59:13+00:00"
+    },
+    {
+      "id": 5,
+      "title": "My first post about Django (edited)",
+      "owner": "mina",
+      "date": "2026-12-27T05:12:11+00:00"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My first post about Django · Chen Yu's Blog</title>
+  <style>
+    :root { --ink:#1f2328; --muted:#57606a; --line:#d0d7de; --accent:#0969da; --bg:#f6f8fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+           color:var(--ink); background:#fff; line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:820px; margin:0 auto; padding:0 24px; }
+    header.site { border-bottom:1px solid var(--line); }
+    header.site .wrap { display:flex; align-items:center; justify-content:space-between; height:56px; }
+    .brand { font-weight:700; font-size:18px; color:var(--ink); }
+    nav.main { display:flex; gap:16px; align-items:center; font-size:14px; }
+    .who { color:var(--muted); }
+    main { padding:28px 0 48px; }
+    .profile { display:flex; gap:18px; align-items:center; padding:22px;
+               border:1px solid var(--line); border-radius:10px; background:var(--bg); margin-bottom:26px; }
+    .avatar { width:64px; height:64px; border-radius:50%; background:#0969da; color:#fff;
+              display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; flex:none; }
+    .profile h1 { margin:0 0 4px; font-size:22px; }
+    .profile p { margin:2px 0; color:var(--muted); font-size:14px; }
+    h2.section { font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted);
+                 margin:26px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+    .post { padding:16px 0; border-bottom:1px solid var(--line); }
+    .post h3 { margin:0 0 4px; font-size:19px; }
+    .meta { font-size:13px; color:var(--muted); margin-bottom:8px; }
+    .meta a { color:var(--muted); }
+    .post p.excerpt { margin:0; white-space:pre-line; }
+    .empty { color:var(--muted); padding:18px 0; }
+    article.full h1 { margin:0 0 6px; font-size:26px; }
+    article.full .body { white-space:pre-wrap; margin-top:16px; }
+    .actions { margin-top:14px; display:flex; gap:10px; align-items:center; }
+    .btn { display:inline-block; padding:6px 14px; border-radius:6px; font-size:14px;
+           border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn:hover { text-decoration:none; filter:brightness(.97); }
+    .btn[type=submit] { padding:8px 18px; }
+    form.post-form { max-width:640px; }
+    .field { margin-bottom:16px; }
+    .field label { display:block; font-weight:600; margin-bottom:6px; }
+    .field .form-control { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px;
+                           font:inherit; }
+    .field textarea { resize:vertical; }
+    .errorlist { color:#cf222e; margin:6px 0 0; padding-left:18px; font-size:13px; }
+    .messages { list-style:none; padding:0; margin:0 0 18px; }
+    .messages li { background:#dafbe1; border:1px solid #aceebb; color:#116329;
+                   padding:8px 12px; border-radius:6px; margin-bottom:8px; font-size:14px; }
+    .login-box { max-width:380px; margin:40px auto; padding:26px; border:1px solid var(--line);
+                 border-radius:10px; background:var(--bg); }
+    .login-box h1 { margin-top:0; font-size:22px; }
+    footer.site { border-top:1px solid var(--line); color:var(--muted); font-size:13px; padding:18px 0; }
+  </style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">陈煜 · Blog</a>
+    <nav class="main">
+      <a href="/">Home</a>
+      
+        <a href="/post/new/">New post</a>
+        <span class="who">mina</span>
+        <form method="post" action="/accounts/logout/" style="margin:0">
+          <input type="hidden" name="csrfmiddlewaretoken" value="e8Ef2cmv86N8aJUvE9ShHR54VFrRzrJxGYMSw0DyOCFKbHMkLF7pjytvHUSJEWhO">
+          <button class="btn" type="submit">Log out</button>
+        </form>
+      
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  
+    <ul class="messages">
+      <li>Post “My first post about Django” published.</li>
+    </ul>
+  
+  
+<article class="full">
+  <h1>My first post about Django</h1>
+  <div class="meta">
+    2026-12-27 13:12 · by mina
+  </div>
+  <div class="body">Django maps a URL to a Python function.  This post was written through the new-post form, saved with the signed-in user as owner.</div>
+  <div class="actions">
+    
+      <a class="btn" href="/post/5/edit/">Edit post</a>
+    
+    <a href="/">← All posts</a>
+  </div>
+</article>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">Python Programming · Project 3 · Django Blog — 深圳大学</div>
+</footer>
+</body>
+</html>

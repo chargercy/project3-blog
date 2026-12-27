@@ -1,0 +1,25 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ heading }} · Chen Yu's Blog{% endblock %}
+
+{% block content %}
+<h1>{{ heading }}</h1>
+<form method="post" class="post-form" action="">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="field">
+      {{ field.label_tag }}
+      {{ field }}
+      {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+      {{ field.errors }}
+    </div>
+  {% endfor %}
+  {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+  <button class="btn primary" type="submit">{{ submit_label }}</button>
+  {% if post %}
+    <a class="btn" href="{% url 'blogs:post_detail' post.pk %}">Cancel</a>
+  {% else %}
+    <a class="btn" href="{% url 'blogs:home' %}">Cancel</a>
+  {% endif %}
+</form>
+{% endblock %}
